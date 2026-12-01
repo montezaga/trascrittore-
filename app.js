@@ -13,7 +13,12 @@ const stato = document.getElementById("stato");
 async function preparaAudio(file) {
   const buffer = await file.arrayBuffer();
   const ctx = new AudioContext();
-  const decodificato = await ctx.decodeAudioData(buffer);
+  let decodificato;
+  try {
+    decodificato = await ctx.decodeAudioData(buffer);
+  } catch {
+    throw new Error("il file non sembra un audio leggibile (prova MP3, WAV o M4A).");
+  }
   const sr = 22050;
   const offline = new OfflineAudioContext(1, Math.ceil(decodificato.duration * sr), sr);
   const src = offline.createBufferSource();
