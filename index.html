@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trascrittore audio-MIDI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    button { padding: .6rem 1.2rem; font-size: 1rem; }
+    #stato { margin-top: 1rem; }
+    label { display: block; margin-top: .8rem; }
+  </style>
+</head>
+<body>
+  <h1>Trascrittore audio-MIDI</h1>
+  <p>Carica un file audio (MP3, WAV, M4A). Il risultato è un file MIDI.</p>
+  <input type="file" id="file" accept="audio/*">
+  <label><input type="checkbox" id="basso" checked> Modalità basso (ignora le note sopra il do centrale)</label>
+  <p><button id="vai">Trascrivi</button></p>
+  <div id="stato"></div>
+  <p id="download"></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
